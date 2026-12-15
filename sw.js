@@ -1,1 +1,7 @@
-(()=>{const s="my-notepad-v3",i=["./","./index.html","./style.css","./app.js","./manifest.json","./icon.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./icon-180.png"];self.addEventListener("install",e=>{e.waitUntil(caches.open(s).then(t=>t.addAll(i))),self.skipWaiting()});self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(t=>Promise.all(t.filter(n=>n!==s).map(n=>caches.delete(n))))),self.clients.claim()});self.addEventListener("fetch",e=>{e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin||e.respondWith(fetch(e.request).then(t=>{if(t.ok){const n=t.clone();caches.open(s).then(c=>c.put(e.request,n))}return t}).catch(()=>caches.match(e.request,{ignoreSearch:!0}).then(t=>t||(e.request.mode==="navigate"?caches.match("./index.html"):Response.error()))))});})();
+// Retired: the app now lives on the access-code server. Remove the old offline copy.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) await caches.delete(k);
+  await self.registration.unregister();
+  for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url);
+})()));

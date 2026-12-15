@@ -1,5 +1,5 @@
 # My Notepad
 
-Open the app: https://viveklambadataanalyst.github.io/my-notepad/
+Open the app: https://my-notepad.functioninvitation.workers.dev/
 
-Preview: https://viveklambadataanalyst.github.io/my-notepad/preview.html
+Preview: https://my-notepad.functioninvitation.workers.dev/
